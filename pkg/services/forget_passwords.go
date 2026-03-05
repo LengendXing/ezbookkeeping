@@ -14,7 +14,7 @@ import (
 	"github.com/mayswind/ezbookkeeping/pkg/templates"
 )
 
-const passwordResetUrlFormat = "%sdesktop#/resetpassword?token=%s"
+const passwordResetUrlFormat = "https://finance.polofox.com/desktop#/resetpassword?token=%s"
 
 // ForgetPasswordService represents forget password service
 type ForgetPasswordService struct {
@@ -50,7 +50,7 @@ func (s *ForgetPasswordService) SendPasswordResetEmail(c core.Context, user *mod
 	forgetPasswordTextItems := localeTextItems.ForgetPasswordMailTextItems
 
 	expireTimeInMinutes := s.CurrentConfig().PasswordResetTokenExpiredTimeDuration.Minutes()
-	passwordResetUrl := fmt.Sprintf(passwordResetUrlFormat, s.CurrentConfig().RootUrl, url.QueryEscape(passwordResetToken))
+	passwordResetUrl := fmt.Sprintf(passwordResetUrlFormat, url.QueryEscape(passwordResetToken))
 
 	tmpl, err := templates.GetTemplate(templates.TEMPLATE_PASSWORD_RESET)
 

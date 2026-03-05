@@ -25,7 +25,7 @@ import (
 	"github.com/mayswind/ezbookkeeping/pkg/uuid"
 )
 
-const verifyEmailUrlFormat = "%sdesktop#/verify_email?token=%s"
+const verifyEmailUrlFormat = "https://finance.polofox.com/desktop#/verify_email?token=%s"
 
 // UserService represents user service
 type UserService struct {
@@ -701,7 +701,7 @@ func (s *UserService) SendVerifyEmail(user *models.User, verifyEmailToken string
 	verifyEmailTextItems := localeTextItems.VerifyEmailTextItems
 
 	expireTimeInMinutes := s.CurrentConfig().EmailVerifyTokenExpiredTimeDuration.Minutes()
-	verifyEmailUrl := fmt.Sprintf(verifyEmailUrlFormat, s.CurrentConfig().RootUrl, url.QueryEscape(verifyEmailToken))
+	verifyEmailUrl := fmt.Sprintf(verifyEmailUrlFormat, url.QueryEscape(verifyEmailToken))
 
 	tmpl, err := templates.GetTemplate(templates.TEMPLATE_VERIFY_EMAIL)
 
