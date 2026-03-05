@@ -1,0 +1,806 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.10kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.14.0-alpine3.23
+#2 ...
+
+#3 [auth] library/golang:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] library/node:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [auth] library/alpine:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [internal] load metadata for docker.io/library/alpine:3.23.3
+#6 ...
+
+#7 [internal] load metadata for docker.io/library/golang:1.25.7-alpine3.23
+#7 DONE 1.3s
+
+#2 [internal] load metadata for docker.io/library/node:24.14.0-alpine3.23
+#2 DONE 1.3s
+
+#6 [internal] load metadata for docker.io/library/alpine:3.23.3
+#6 DONE 1.4s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [fe-builder 1/6] FROM docker.io/library/node:24.14.0-alpine3.23@sha256:7fddd9ddeae8196abf4a3ef2de34e11f7b1a722119f91f28ddf1e99dcafdf114
+#9 DONE 0.0s
+
+#10 [be-builder 1/6] FROM docker.io/library/golang:1.25.7-alpine3.23@sha256:f6751d823c26342f9506c03797d2527668d095b0a15f1862cddb4d927a7a4ced
+#10 DONE 0.0s
+
+#11 [stage-2  1/12] FROM docker.io/library/alpine:3.23.3@sha256:25109184c71bdad752c8312a8623239686a9a2071e8825f20acb8f2198c3f659
+#11 CACHED
+
+#12 [fe-builder 2/6] WORKDIR /go/src/github.com/mayswind/ezbookkeeping
+#12 CACHED
+
+#13 [be-builder 2/6] WORKDIR /go/src/github.com/mayswind/ezbookkeeping
+#13 CACHED
+
+#14 [internal] load build context
+#14 ...
+
+#15 [stage-2  2/12] RUN addgroup -S -g 1000 ezbookkeeping && adduser -S -G ezbookkeeping -u 1000 ezbookkeeping
+#15 DONE 0.7s
+
+#14 [internal] load build context
+#14 ...
+
+#16 [stage-2  3/12] RUN apk --no-cache add tzdata
+#16 1.248 (1/1) Installing tzdata (2026a-r0)
+#16 1.445 OK: 8658 KiB in 17 packages
+#16 DONE 1.6s
+
+#14 [internal] load build context
+#14 transferring context: 2.44MB 5.0s
+#14 transferring context: 3.46MB 6.6s done
+#14 DONE 6.7s
+
+#17 [stage-2  4/12] COPY docker/docker-entrypoint.sh /docker-entrypoint.sh
+#17 DONE 0.7s
+
+#18 [fe-builder 3/6] COPY . .
+#18 ...
+
+#19 [stage-2  5/12] RUN chmod +x /docker-entrypoint.sh
+#19 DONE 1.6s
+
+#20 [stage-2  6/12] RUN mkdir -p /ezbookkeeping && chown 1000:1000 /ezbookkeeping   && mkdir -p /ezbookkeeping/data && chown 1000:1000 /ezbookkeeping/data   && mkdir -p /ezbookkeeping/log && chown 1000:1000 /ezbookkeeping/log   && mkdir -p /ezbookkeeping/storage && chown 1000:1000 /ezbookkeeping/storage
+#20 DONE 0.8s
+
+#21 [be-builder 3/6] COPY . .
+#21 ...
+
+#22 [stage-2  7/12] WORKDIR /ezbookkeeping
+#22 DONE 0.4s
+
+#21 [be-builder 3/6] COPY . .
+#21 ...
+
+#18 [fe-builder 3/6] COPY . .
+#18 DONE 41.0s
+
+#21 [be-builder 3/6] COPY . .
+#21 DONE 41.0s
+
+#23 [fe-builder 4/6] RUN docker/frontend-build-pre-setup.sh
+#23 ...
+
+#24 [be-builder 4/6] RUN docker/backend-build-pre-setup.sh
+#24 DONE 0.4s
+
+#23 [fe-builder 4/6] RUN docker/frontend-build-pre-setup.sh
+#23 DONE 0.9s
+
+#25 [fe-builder 5/6] RUN apk add git
+#25 1.287 ( 1/13) Installing brotli-libs (1.2.0-r0)
+#25 1.303 ( 2/13) Installing c-ares (1.34.6-r0)
+#25 1.307 ( 3/13) Installing libunistring (1.4.1-r0)
+#25 1.328 ( 4/13) Installing libidn2 (2.3.8-r0)
+#25 1.334 ( 5/13) Installing nghttp2-libs (1.68.0-r0)
+#25 1.338 ( 6/13) Installing nghttp3 (1.13.1-r0)
+#25 1.343 ( 7/13) Installing libpsl (0.21.5-r3)
+#25 1.347 ( 8/13) Installing zstd-libs (1.5.7-r2)
+#25 1.373 ( 9/13) Installing libcurl (8.17.0-r1)
+#25 1.396 (10/13) Installing libexpat (2.7.4-r0)
+#25 1.404 (11/13) Installing pcre2 (10.47-r0)
+#25 1.417 (12/13) Installing git (2.52.0-r0)
+#25 1.530 (13/13) Installing git-init-template (2.52.0-r0)
+#25 1.536 Executing busybox-1.37.0-r30.trigger
+#25 1.604 OK: 23.2 MiB in 31 packages
+#25 DONE 2.8s
+
+#26 [be-builder 5/6] RUN apk add git gcc g++ libc-dev
+#26 1.299 ( 1/27) Installing libgcc (15.2.0-r2)
+#26 1.310 ( 2/27) Installing libstdc++ (15.2.0-r2)
+#26 1.332 ( 3/27) Installing libstdc++-dev (15.2.0-r2)
+#26 1.633 ( 4/27) Installing jansson (2.14.1-r0)
+#26 1.637 ( 5/27) Installing zstd-libs (1.5.7-r2)
+#26 1.673 ( 6/27) Installing binutils (2.45.1-r0)
+#26 1.923 ( 7/27) Installing libgomp (15.2.0-r2)
+#26 1.928 ( 8/27) Installing libatomic (15.2.0-r2)
+#26 1.933 ( 9/27) Installing gmp (6.3.0-r4)
+#26 1.945 (10/27) Installing isl26 (0.26-r1)
+#26 2.370 (11/27) Installing mpfr4 (4.2.2-r0)
+#26 2.383 (12/27) Installing mpc1 (1.3.1-r1)
+#26 2.387 (13/27) Installing gcc (15.2.0-r2)
+#26 4.379 (14/27) Installing musl-dev (1.2.5-r21)
+#26 4.484 (15/27) Installing g++ (15.2.0-r2)
+#26 4.971 (16/27) Installing brotli-libs (1.2.0-r0)
+#26 4.996 (17/27) Installing c-ares (1.34.6-r0)
+#26 5.008 (18/27) Installing libunistring (1.4.1-r0)
+#26 5.029 (19/27) Installing libidn2 (2.3.8-r0)
+#26 5.037 (20/27) Installing nghttp2-libs (1.68.0-r0)
+#26 5.044 (21/27) Installing nghttp3 (1.13.1-r0)
+#26 5.054 (22/27) Installing libpsl (0.21.5-r3)
+#26 5.058 (23/27) Installing libcurl (8.17.0-r1)
+#26 5.070 (24/27) Installing libexpat (2.7.4-r0)
+#26 5.083 (25/27) Installing pcre2 (10.47-r0)
+#26 5.108 (26/27) Installing git (2.52.0-r0)
+#26 9.463 (27/27) Installing git-init-template (2.52.0-r0)
+#26 9.471 Executing busybox-1.37.0-r30.trigger
+#26 9.499 OK: 276.7 MiB in 44 packages
+#26 DONE 10.0s
+
+#27 [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test
+#27 0.376 Pulling frontend dependencies...
+#27 ...
+
+#28 [be-builder 6/6] RUN ./build.sh backend --no-lint --no-test
+#28 0.479 Pulling backend dependencies...
+#28 3.704 go: downloading github.com/urfave/cli/v3 v3.6.2
+#28 3.927 go: downloading github.com/gin-contrib/cache v1.4.1
+#28 4.219 go: downloading github.com/gin-contrib/gzip v1.2.5
+#28 4.219 go: downloading github.com/gin-gonic/gin v1.11.0
+#28 4.319 go: downloading github.com/go-playground/validator/v10 v10.30.1
+#28 4.731 go: downloading golang.org/x/crypto v0.47.0
+#28 4.764 go: downloading github.com/golang-jwt/jwt/v5 v5.3.1
+#28 ...
+
+#27 [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test
+#27 12.35 
+#27 12.35 up to date, audited 979 packages in 11s
+#27 12.36 
+#27 12.36 287 packages are looking for funding
+#27 12.36   run `npm fund` for details
+#27 12.42 
+#27 12.42 9 vulnerabilities (1 moderate, 7 high, 1 critical)
+#27 12.42 
+#27 12.42 To address issues that do not require attention, run:
+#27 12.42   npm audit fix
+#27 12.42 
+#27 12.42 To address all issues (including breaking changes), run:
+#27 12.42   npm audit fix --force
+#27 12.42 
+#27 12.42 Run `npm audit` for details.
+#27 12.42 npm notice
+#27 12.42 npm notice New minor version of npm available! 11.9.0 -> 11.11.0
+#27 12.42 npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.11.0
+#27 12.42 npm notice To update run: npm install -g npm@11.11.0
+#27 12.42 npm notice
+#27 12.65 Building frontend files (snapshot)...
+#27 13.10 
+#27 13.10 > ezbookkeeping@1.4.0 build
+#27 13.10 > cross-env NODE_ENV=production vite build
+#27 13.10 
+#27 15.67 vite v7.3.1 building client environment for production...
+#27 16.29 <script src="./server_settings.js"> in "/index.html" can't be bundled without type="module" attribute
+#27 16.37 <script src="./server_settings.js"> in "/desktop.html" can't be bundled without type="module" attribute
+#27 16.42 <script src="./server_settings.js"> in "/mobile.html" can't be bundled without type="module" attribute
+#27 17.64 DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+#27 17.64 
+#27 17.64 More info and automated migrator: https://sass-lang.com/d/import
+#27 17.64 
+#27 17.64   ╷
+#27 17.64 1 │ @import 'framework7/css';
+#27 17.64   │         ^^^^^^^^^^^^^^^^
+#27 17.64   ╵
+#27 17.64     src/mobile-ltr.scss 1:9  root stylesheet
+#27 17.64 
+#27 17.65 DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+#27 17.65 
+#27 17.65 More info and automated migrator: https://sass-lang.com/d/import
+#27 17.65 
+#27 17.65   ╷
+#27 17.65 2 │ @import 'framework7/components/dialog/css';
+#27 17.65   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 17.65   ╵
+#27 17.65     src/mobile-ltr.scss 2:9  root stylesheet
+#27 17.65 
+#27 17.66 DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+#27 17.66 
+#27 17.66 More info and automated migrator: https://sass-lang.com/d/import
+#27 17.66 
+#27 17.66   ╷
+#27 17.66 3 │ @import 'framework7/components/popup/css';
+#27 17.66   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 17.66   ╵
+#27 17.66     src/mobile-ltr.scss 3:9  root stylesheet
+#27 17.66 
+#27 17.66 DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+#27 17.66 
+#27 17.66 More info and automated migrator: https://sass-lang.com/d/import
+#27 17.66 
+#27 17.66   ╷
+#27 17.66 4 │ @import 'framework7/components/login-screen/css';
+#27 17.66   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 17.66   ╵
+#27 17.66     src/mobile-ltr.scss 4:9  root stylesheet
+#27 17.66 
+#27 17.67 DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+#27 17.67 
+#27 17.67 More info and automated migrator: https://sass-lang.com/d/import
+#27 17.67 
+#27 17.67   ╷
+#27 17.67 5 │ @import 'framework7/components/popover/css';
+#27 17.67   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 17.67   ╵
+#27 17.67     src/mobile-ltr.scss 5:9  root stylesheet
+#27 17.67 
+#27 ...
+
+#28 [be-builder 6/6] RUN ./build.sh backend --no-lint --no-test
+#28 5.782 go: downloading github.com/cespare/xxhash/v2 v2.3.0
+#28 5.804 go: downloading github.com/bradfitz/gomemcache v0.0.0-20250403215159-8d39553ac7cf
+#28 5.870 go: downloading github.com/gomodule/redigo v1.9.2
+#28 5.890 go: downloading github.com/memcachier/mc/v3 v3.0.3
+#28 5.909 go: downloading github.com/robfig/go-cache v0.0.0-20130306151617-9fc39e0dbf62
+#28 5.925 go: downloading github.com/goccy/go-yaml v1.18.0
+#28 5.926 go: downloading github.com/pelletier/go-toml/v2 v2.2.4
+#28 6.048 go: downloading github.com/ugorji/go/codec v1.3.0
+#28 6.156 go: downloading google.golang.org/protobuf v1.36.10
+#28 7.541 go: downloading github.com/gin-contrib/sse v1.1.0
+#28 7.545 go: downloading github.com/mattn/go-isatty v0.0.20
+#28 7.556 go: downloading github.com/quic-go/quic-go v0.55.0
+#28 7.559 go: downloading golang.org/x/net v0.49.0
+#28 8.555 go: downloading github.com/boombuler/barcode v1.1.0
+#28 8.608 go: downloading github.com/pquerna/otp v1.5.0
+#28 8.614 go: downloading github.com/wk8/go-ordered-map/v2 v2.1.8
+#28 8.673 go: downloading golang.org/x/oauth2 v0.34.0
+#28 8.674 go: downloading github.com/go-co-op/gocron/v2 v2.19.1
+#28 8.805 go: downloading github.com/go-sql-driver/mysql v1.9.3
+#28 8.917 go: downloading github.com/lib/pq v1.11.1
+#28 8.973 go: downloading github.com/mattn/go-sqlite3 v1.14.33
+#28 9.044 go: downloading xorm.io/xorm v1.3.11
+#28 9.237 go: downloading github.com/patrickmn/go-cache v2.1.0+incompatible
+#28 9.261 go: downloading github.com/sirupsen/logrus v1.9.4
+#28 9.356 go: downloading gopkg.in/mail.v2 v2.3.1
+#28 9.380 go: downloading github.com/invopop/jsonschema v0.13.0
+#28 9.442 go: downloading gopkg.in/ini.v1 v1.67.1
+#28 9.506 go: downloading github.com/minio/minio-go/v7 v7.0.98
+#28 9.735 go: downloading github.com/gabriel-vasile/mimetype v1.4.12
+#28 9.949 go: downloading github.com/go-playground/universal-translator v0.18.1
+#28 10.07 go: downloading github.com/leodido/go-urn v1.4.0
+#28 10.35 go: downloading golang.org/x/text v0.33.0
+#28 11.47 go: downloading github.com/bytedance/sonic v1.14.1
+#28 12.86 go: downloading github.com/goccy/go-json v0.10.5
+#28 13.18 go: downloading github.com/json-iterator/go v1.1.12
+#28 13.63 go: downloading golang.org/x/sys v0.40.0
+#28 13.75 go: downloading github.com/quic-go/qpack v0.5.1
+#28 13.97 go: downloading xorm.io/builder v0.3.13
+#28 14.06 go: downloading github.com/bahlo/generic-list-go v0.2.0
+#28 14.08 go: downloading github.com/buger/jsonparser v1.1.1
+#28 14.11 go: downloading github.com/mailru/easyjson v0.7.7
+#28 14.21 go: downloading gopkg.in/yaml.v3 v3.0.1
+#28 14.28 go: downloading github.com/coreos/go-oidc/v3 v3.17.0
+#28 14.32 go: downloading github.com/google/uuid v1.6.0
+#28 14.48 go: downloading github.com/jonboulle/clockwork v0.5.0
+#28 14.50 go: downloading github.com/robfig/cron/v3 v3.0.1
+#28 14.55 go: downloading filippo.io/edwards25519 v1.1.0
+#28 14.69 go: downloading gopkg.in/alexcesaro/quotedprintable.v3 v3.0.0-20150716171945-2caba252f4dc
+#28 14.79 go: downloading github.com/dustin/go-humanize v1.0.1
+#28 14.79 go: downloading github.com/klauspost/compress v1.18.2
+#28 14.86 go: downloading github.com/klauspost/crc32 v1.3.0
+#28 14.89 go: downloading github.com/minio/crc64nvme v1.1.1
+#28 14.92 go: downloading github.com/minio/md5-simd v1.1.2
+#28 14.96 go: downloading go.yaml.in/yaml/v3 v3.0.4
+#28 15.02 go: downloading github.com/go-ini/ini v1.67.0
+#28 15.08 go: downloading github.com/go-playground/locales v0.14.1
+#28 ...
+
+#27 [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test
+#27 20.34 transforming...
+#27 ...
+
+#28 [be-builder 6/6] RUN ./build.sh backend --no-lint --no-test
+#28 23.38 go: downloading github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd
+#28 23.38 go: downloading github.com/modern-go/reflect2 v1.0.2
+#28 23.47 go: downloading github.com/go-jose/go-jose/v4 v4.1.3
+#28 23.54 go: downloading github.com/syndtr/goleveldb v1.0.0
+#28 23.61 go: downloading github.com/klauspost/cpuid/v2 v2.3.0
+#28 23.63 go: downloading github.com/rs/xid v1.6.0
+#28 23.64 go: downloading github.com/tinylib/msgp v1.6.1
+#28 23.70 go: downloading github.com/bytedance/gopkg v0.1.3
+#28 23.72 go: downloading github.com/cloudwego/base64x v0.1.6
+#28 23.81 go: downloading golang.org/x/arch v0.22.0
+#28 23.87 go: downloading golang.org/x/tools v0.40.0
+#28 25.05 go: downloading github.com/extrame/xls v0.0.2-0.20200426124601-4a6cf263071b
+#28 25.23 go: downloading github.com/xuri/excelize/v2 v2.10.0
+#28 25.46 go: downloading github.com/philhofer/fwd v1.2.0
+#28 25.49 go: downloading github.com/extrame/goyymmdd v0.0.0-20210114090516-7cc815f00d1a
+#28 25.50 go: downloading github.com/extrame/ole2 v0.0.0-20160812065207-d69429661ad7
+#28 25.50 go: downloading github.com/tealeg/xlsx v1.0.5
+#28 25.51 go: downloading github.com/golang/snappy v0.0.4
+#28 25.58 go: downloading github.com/richardlehane/mscfb v1.0.4
+#28 25.64 go: downloading github.com/tiendc/go-deepcopy v1.7.1
+#28 25.69 go: downloading github.com/xuri/efp v0.0.1
+#28 25.71 go: downloading github.com/xuri/nfp v0.0.2-0.20250530014748-2ddeb826f9a9
+#28 25.73 go: downloading github.com/bytedance/sonic/loader v0.3.0
+#28 25.80 go: downloading github.com/twitchyliquid64/golang-asm v0.15.1
+#28 26.05 go: downloading golang.org/x/mod v0.31.0
+#28 26.27 go: downloading golang.org/x/sync v0.19.0
+#28 26.33 go: downloading github.com/richardlehane/msoleps v1.0.4
+#28 31.60 Building backend binary file (snapshot)...
+#28 34.78 internal/unsafeheader
+#28 34.78 internal/goarch
+#28 34.93 internal/cpu
+#28 34.94 internal/abi
+#28 35.25 internal/bytealg
+#28 35.42 internal/byteorder
+#28 35.55 internal/chacha8rand
+#28 35.76 internal/coverage/rtcov
+#28 35.82 internal/godebugs
+#28 35.88 internal/goexperiment
+#28 35.91 internal/goos
+#28 35.94 internal/profilerecord
+#28 35.96 internal/runtime/atomic
+#28 35.98 internal/runtime/math
+#28 36.03 internal/runtime/strconv
+#28 36.06 internal/runtime/syscall
+#28 36.14 internal/runtime/cgroup
+#28 36.21 internal/runtime/exithook
+#28 36.30 internal/runtime/gc
+#28 36.36 internal/asan
+#28 36.37 internal/msan
+#28 36.38 internal/race
+#28 36.40 internal/runtime/sys
+#28 36.43 internal/stringslite
+#28 36.50 internal/trace/tracev2
+#28 36.51 internal/runtime/maps
+#28 36.57 sync/atomic
+#28 36.77 internal/sync
+#28 36.82 internal/synctest
+#28 37.28 math/bits
+#28 38.37 internal/itoa
+#28 38.44 cmp
+#28 38.54 math
+#28 38.57 runtime
+#28 39.90 unicode/utf8
+#28 40.07 unicode
+#28 40.60 encoding
+#28 40.64 unicode/utf16
+#28 40.68 internal/nettrace
+#28 40.70 crypto/internal/fips140/alias
+#28 40.75 crypto/internal/fips140deps/byteorder
+#28 40.83 crypto/internal/fips140deps/cpu
+#28 40.86 crypto/internal/fips140/subtle
+#28 41.04 crypto/internal/boring/sig
+#28 41.13 container/list
+#28 41.30 vendor/golang.org/x/crypto/cryptobyte/asn1
+#28 41.35 vendor/golang.org/x/crypto/internal/alias
+#28 41.39 log/internal
+#28 41.41 github.com/gin-gonic/gin/internal/bytesconv
+#28 41.46 github.com/go-playground/locales/currency
+#28 41.49 github.com/leodido/go-urn/scim/schema
+#28 41.53 github.com/pelletier/go-toml/v2/internal/characters
+#28 41.60 google.golang.org/protobuf/internal/flags
+#28 41.71 golang.org/x/crypto/internal/alias
+#28 41.79 github.com/quic-go/quic-go/internal/utils/ringbuffer
+#28 41.82 golang.org/x/net/internal/iana
+#28 41.89 log/slog/internal
+#28 41.91 image/color
+#28 42.00 golang.org/x/text/encoding/internal/identifier
+#28 42.05 golang.org/x/text/internal/utf8internal
+#28 42.09 golang.org/x/net/html/atom
+#28 42.16 math/cmplx
+#28 42.37 github.com/lib/pq/internal/pqsql
+#28 42.40 github.com/lib/pq/oid
+#28 42.47 github.com/klauspost/compress/internal/le
+#28 42.53 github.com/klauspost/compress/internal/race
+#28 42.57 github.com/bahlo/generic-list-go
+#28 50.11 internal/reflectlite
+#28 50.13 sync
+#28 50.63 errors
+#28 50.71 internal/oserror
+#28 50.73 internal/bisect
+#28 50.75 iter
+#28 50.84 slices
+#28 50.99 internal/godebug
+#28 51.07 syscall
+#28 51.60 strconv
+#28 52.57 reflect
+#28 53.20 time
+#28 54.62 context
+#28 55.10 io
+#28 55.53 path
+#28 55.80 io/fs
+#28 56.34 internal/filepathlite
+#28 56.50 internal/syscall/unix
+#28 56.78 internal/poll
+#28 57.47 internal/fmtsort
+#28 57.53 internal/syscall/execenv
+#28 57.57 internal/testlog
+#28 58.38 encoding/binary
+#28 58.41 os
+#28 59.33 bytes
+#28 59.94 encoding/base64
+#28 60.18 strings
+#28 60.76 bufio
+#28 60.80 fmt
+#28 60.98 internal/saferio
+#28 61.04 maps
+#28 61.09 github.com/cespare/xxhash/v2
+#28 61.30 hash
+#28 61.34 hash/crc32
+#28 61.49 vendor/golang.org/x/net/dns/dnsmessage
+#28 62.52 encoding/json
+#28 62.65 encoding/gob
+#28 ...
+
+#27 [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test
+#27 70.44 DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+#27 70.44 
+#27 70.44 Suggestion: if(sass($i == list.length($maps)): $value; else: $result)
+#27 70.44 
+#27 70.44 More info: https://sass-lang.com/d/if-function
+#27 70.44 
+#27 70.44    ╷
+#27 70.44 53 │         $current-val: if($i == list.length($maps), $value, $result);
+#27 70.44    │                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 70.44    ╵
+#27 70.44     src/styles/desktop/template/base/_utils.scss 53:23                 @use
+#27 70.44     src/styles/desktop/template/base/libs/vuetify/_overrides.scss 4:1  @use
+#27 70.44     src/styles/desktop/template/base/libs/vuetify/_index.scss 4:1      @use
+#27 70.44     src/styles/desktop/template/vuetify/index.scss 4:1                 root stylesheet
+#27 70.44 
+#27 ...
+
+#28 [be-builder 6/6] RUN ./build.sh backend --no-lint --no-test
+#28 64.97 encoding/hex
+#28 65.19 internal/singleflight
+#28 65.31 weak
+#28 65.34 unique
+#28 65.63 runtime/cgo
+#28 65.82 net/netip
+#28 67.09 github.com/gin-contrib/cache/utils
+#28 67.19 crypto
+#28 67.30 crypto/internal/fips140deps/godebug
+#28 67.40 crypto/internal/fips140
+#28 67.49 crypto/internal/impl
+#28 67.57 crypto/internal/fips140/sha256
+#28 67.77 crypto/internal/fips140/sha3
+#28 68.49 crypto/internal/fips140/sha512
+#28 68.83 crypto/internal/fips140/hmac
+#28 68.92 crypto/internal/fips140/check
+#28 69.03 crypto/internal/fips140/aes
+#28 69.33 crypto/internal/sysrand
+#28 69.40 crypto/internal/entropy
+#28 69.46 math/rand/v2
+#28 69.78 crypto/internal/randutil
+#28 69.84 crypto/internal/fips140/drbg
+#28 69.95 crypto/internal/fips140/aes/gcm
+#28 70.26 crypto/internal/fips140only
+#28 70.32 crypto/subtle
+#28 70.36 crypto/cipher
+#28 70.59 crypto/internal/boring
+#28 70.71 math/rand
+#28 71.00 math/big
+#28 71.44 net
+#28 74.37 crypto/rand
+#28 74.54 crypto/sha1
+#28 74.68 crypto/aes
+#28 74.71 crypto/des
+#28 74.86 crypto/internal/fips140/nistec/fiat
+#28 76.46 crypto/internal/fips140/nistec
+#28 78.90 crypto/internal/fips140/ecdh
+#28 78.99 crypto/internal/fips140/edwards25519/field
+#28 79.40 crypto/ecdh
+#28 ...
+
+#27 [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test
+#27 76.45 DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+#27 76.45 
+#27 76.45 Suggestion: if(sass($important): !important)
+#27 76.45 
+#27 76.45 More info: https://sass-lang.com/d/if-function
+#27 76.45 
+#27 76.45   ╷
+#27 76.45 8 │     box-shadow: map.get(vuetify.$shadow-key-umbra, $z), map.get(vuetify.$shadow-key-penumbra, $z), map.get(vuetify.$shadow-key-ambient, $z) if($important, !important, null);
+#27 76.45   │                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 76.45   ╵
+#27 76.45     src/styles/desktop/template/base/_mixins.scss 8:141                   @use
+#27 76.45     src/styles/desktop/template/base/placeholders/_vertical-nav.scss 4:1  @forward
+#27 76.45     src/styles/desktop/template/base/placeholders/_index.scss 4:1         @use
+#27 76.45     src/styles/desktop/template/base/_vertical-nav.scss 4:1               @use
+#27 76.45     src/styles/desktop/template/base/_index.scss 7:1                      @use
+#27 76.45     src/styles/desktop/template/template/index.scss 5:1                   root stylesheet
+#27 76.45 
+#27 76.45 DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+#27 76.45 
+#27 76.45 Suggestion: if(sass($important): !important)
+#27 76.45 
+#27 76.45 More info: https://sass-lang.com/d/if-function
+#27 76.45 
+#27 76.45    ╷
+#27 76.45 35 │         #{$border-property}: 1px solid rgba(var(--v-border-color), var(--v-border-opacity)) if($important, !important, null);
+#27 76.45    │                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 76.45    ╵
+#27 76.45     src/styles/desktop/template/base/_mixins.scss 35:93                   @use
+#27 76.45     src/styles/desktop/template/base/placeholders/_vertical-nav.scss 4:1  @forward
+#27 76.45     src/styles/desktop/template/base/placeholders/_index.scss 4:1         @use
+#27 76.45     src/styles/desktop/template/base/_vertical-nav.scss 4:1               @use
+#27 76.45     src/styles/desktop/template/base/_index.scss 7:1                      @use
+#27 76.45     src/styles/desktop/template/template/index.scss 5:1                   root stylesheet
+#27 76.45 
+#27 ...
+
+#28 [be-builder 6/6] RUN ./build.sh backend --no-lint --no-test
+#28 79.81 crypto/elliptic
+#28 80.41 crypto/internal/boring/bbig
+#28 80.48 crypto/internal/fips140/bigmod
+#28 81.16 crypto/internal/fips140/ecdsa
+#28 81.49 crypto/internal/fips140cache
+#28 81.54 crypto/sha3
+#28 81.67 github.com/bradfitz/gomemcache/memcache
+#28 81.70 crypto/internal/fips140hash
+#28 81.77 crypto/sha512
+#28 81.85 encoding/asn1
+#28 82.23 crypto/internal/fips140/edwards25519
+#28 82.72 crypto/internal/fips140/ed25519
+#28 82.78 vendor/golang.org/x/crypto/cryptobyte
+#28 83.02 crypto/ed25519
+#28 83.33 crypto/ecdsa
+#28 83.62 crypto/internal/fips140/hkdf
+#28 83.69 crypto/hkdf
+#28 83.72 crypto/hmac
+#28 83.79 crypto/internal/fips140/mlkem
+#28 84.48 crypto/internal/fips140/tls12
+#28 84.59 crypto/internal/fips140/tls13
+#28 84.83 vendor/golang.org/x/crypto/chacha20
+#28 85.09 vendor/golang.org/x/crypto/internal/poly1305
+#28 85.21 vendor/golang.org/x/sys/cpu
+#28 85.40 crypto/md5
+#28 85.58 vendor/golang.org/x/crypto/chacha20poly1305
+#28 85.74 crypto/rc4
+#28 85.84 crypto/internal/fips140/rsa
+#28 85.86 crypto/internal/hpke
+#28 86.08 crypto/sha256
+#28 86.17 crypto/fips140
+#28 86.24 crypto/tls/internal/fips140tls
+#28 86.29 crypto/dsa
+#28 86.40 crypto/x509/pkix
+#28 86.50 crypto/rsa
+#28 86.50 encoding/pem
+#28 86.74 net/url
+#28 86.77 path/filepath
+#28 87.11 sort
+#28 87.16 crypto/x509
+#28 87.64 log
+#28 87.81 regexp/syntax
+#28 89.10 regexp
+#28 89.67 crypto/tls
+#28 90.29 hash/fnv
+#28 90.51 github.com/memcachier/mc/v3
+#28 90.90 github.com/robfig/go-cache
+#28 91.53 encoding/xml
+#28 93.93 flag
+#28 94.89 compress/flate
+#28 95.78 compress/gzip
+#28 95.95 vendor/golang.org/x/text/transform
+#28 96.13 vendor/golang.org/x/text/unicode/bidi
+#28 96.66 vendor/golang.org/x/text/secure/bidirule
+#28 96.77 vendor/golang.org/x/text/unicode/norm
+#28 97.34 github.com/gomodule/redigo/redis
+#28 97.99 vendor/golang.org/x/net/idna
+#28 98.68 net/textproto
+#28 98.71 github.com/gin-contrib/cache/persistence
+#28 99.29 vendor/golang.org/x/net/http/httpguts
+#28 99.33 vendor/golang.org/x/net/http/httpproxy
+#28 99.34 vendor/golang.org/x/net/http2/hpack
+#28 99.55 mime/quotedprintable
+#28 99.55 mime
+#28 99.69 net/http/httptrace
+#28 99.79 net/http/internal
+#28 100.0 net/http/internal/ascii
+#28 100.1 net/http/internal/httpcommon
+#28 100.3 github.com/gin-gonic/gin/codec/json
+#28 100.3 mime/multipart
+#28 100.4 github.com/gabriel-vasile/mimetype/internal/scan
+#28 100.6 github.com/gabriel-vasile/mimetype/internal/markup
+#28 100.6 github.com/gabriel-vasile/mimetype/internal/charset
+#28 100.7 hash/adler32
+#28 100.8 net/http
+#28 100.8 compress/zlib
+#28 ...
+
+#27 [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test
+#27 108.0 DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+#27 108.0 
+#27 108.0 Suggestion: if(sass($important): !important)
+#27 108.0 
+#27 108.0 More info: https://sass-lang.com/d/if-function
+#27 108.0 
+#27 108.0   ╷
+#27 108.0 8 │     box-shadow: map.get(vuetify.$shadow-key-umbra, $z), map.get(vuetify.$shadow-key-penumbra, $z), map.get(vuetify.$shadow-key-ambient, $z) if($important, !important, null);
+#27 108.0   │                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 108.0   ╵
+#27 108.0     src/styles/desktop/template/base/_mixins.scss 8:141             @use
+#27 108.0     src/styles/desktop/template/vuetify/components/_alert.scss 4:1  @use
+#27 108.0     src/styles/desktop/template/vuetify/components/index.scss 4:1   @use
+#27 108.0     src/styles/desktop/template/vuetify/index.scss 6:1              root stylesheet
+#27 108.0 
+#27 108.0 DEPRECATION WARNING [if-function]: The Sass if() syntax is deprecated in favor of the modern CSS syntax.
+#27 108.0 
+#27 108.0 Suggestion: if(sass($important): !important)
+#27 108.0 
+#27 108.0 More info: https://sass-lang.com/d/if-function
+#27 108.0 
+#27 108.0    ╷
+#27 108.0 35 │         #{$border-property}: 1px solid rgba(var(--v-border-color), var(--v-border-opacity)) if($important, !important, null);
+#27 108.0    │                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 108.0    ╵
+#27 108.0     src/styles/desktop/template/base/_mixins.scss 35:93             @use
+#27 108.0     src/styles/desktop/template/vuetify/components/_alert.scss 4:1  @use
+#27 108.0     src/styles/desktop/template/vuetify/components/index.scss 4:1   @use
+#27 108.0     src/styles/desktop/template/vuetify/index.scss 6:1              root stylesheet
+#27 108.0 
+#27 108.9 [vite:css][postcss] /go/src/github.com/mayswind/ezbookkeeping/node_modules/framework7/components/form/form-rtl.css is empty
+#27 108.9 15 |  @import '../node_modules/framework7/components/card/card-rtl.css';
+#27 108.9 16 |  @import '../node_modules/framework7/components/chip/chip-rtl.css';
+#27 108.9 17 |  @import '../node_modules/framework7/components/form/form-rtl.css';
+#27 108.9    |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#27 108.9 18 |  @import '../node_modules/framework7/components/input/input-rtl.css';
+#27 108.9 19 |  @import '../node_modules/framework7/components/checkbox/checkbox-rtl.css';
+#27 112.8 WARNING: 29 repetitive deprecation warnings omitted.
+#27 112.8 Run in verbose mode to see all warnings.
+#27 112.8 
+#27 ...
+
+#28 [be-builder 6/6] RUN ./build.sh backend --no-lint --no-test
+#28 100.9 debug/dwarf
+#28 102.1 debug/macho
+#28 102.5 github.com/gabriel-vasile/mimetype/internal/csv
+#28 102.6 github.com/gabriel-vasile/mimetype/internal/json
+#28 102.7 github.com/gabriel-vasile/mimetype/internal/magic
+#28 103.8 github.com/gabriel-vasile/mimetype
+#28 104.5 github.com/go-playground/locales
+#28 104.6 github.com/go-playground/universal-translator
+#28 105.3 github.com/leodido/go-urn
+#28 106.3 golang.org/x/sys/cpu
+#28 106.5 golang.org/x/crypto/sha3
+#28 106.7 golang.org/x/text/internal/tag
+#28 106.8 golang.org/x/text/internal/language
+#28 107.8 golang.org/x/text/internal/language/compact
+#28 108.0 golang.org/x/text/language
+#28 109.4 net/mail
+#28 109.8 github.com/go-playground/validator/v10
+#28 110.9 github.com/gin-contrib/sse
+#28 111.1 github.com/goccy/go-yaml/token
+#28 111.3 github.com/goccy/go-yaml/ast
+#28 112.4 github.com/goccy/go-yaml/scanner
+#28 112.5 github.com/goccy/go-yaml/printer
+#28 112.9 github.com/goccy/go-yaml/internal/errors
+#28 113.0 github.com/goccy/go-yaml/internal/format
+#28 113.1 github.com/goccy/go-yaml/lexer
+#28 113.2 github.com/goccy/go-yaml/parser
+#28 113.3 github.com/pelletier/go-toml/v2/internal/danger
+#28 113.3 github.com/pelletier/go-toml/v2/unstable
+#28 113.6 github.com/pelletier/go-toml/v2/internal/tracker
+#28 114.2 github.com/pelletier/go-toml/v2
+#28 114.9 github.com/goccy/go-yaml
+#28 115.9 encoding/base32
+#28 116.2 go/token
+#28 116.4 html
+#28 116.5 text/template/parse
+#28 116.7 runtime/debug
+#28 117.0 google.golang.org/protobuf/internal/detrand
+#28 117.1 google.golang.org/protobuf/internal/errors
+#28 117.2 google.golang.org/protobuf/encoding/protowire
+#28 117.3 google.golang.org/protobuf/internal/pragma
+#28 117.3 google.golang.org/protobuf/reflect/protoreflect
+#28 117.4 text/template
+#28 118.1 google.golang.org/protobuf/internal/encoding/messageset
+#28 118.3 google.golang.org/protobuf/internal/genid
+#28 118.4 google.golang.org/protobuf/internal/order
+#28 118.5 google.golang.org/protobuf/internal/strs
+#28 118.7 google.golang.org/protobuf/reflect/protoregistry
+#28 118.8 html/template
+#28 119.6 google.golang.org/protobuf/runtime/protoiface
+#28 119.9 google.golang.org/protobuf/proto
+#28 120.6 net/rpc
+#28 120.7 github.com/gin-gonic/gin/internal/fs
+#28 120.9 golang.org/x/sys/unix
+#28 121.4 github.com/ugorji/go/codec
+#28 123.7 github.com/mattn/go-isatty
+#28 123.9 golang.org/x/net/http2/hpack
+#28 124.3 github.com/quic-go/qpack
+#28 124.9 github.com/quic-go/quic-go/internal/monotime
+#28 125.0 github.com/quic-go/quic-go/quicvarint
+#28 125.2 github.com/quic-go/quic-go/internal/protocol
+#28 125.6 github.com/quic-go/quic-go/internal/utils
+#28 125.9 github.com/quic-go/quic-go/internal/qerr
+#28 126.0 github.com/quic-go/quic-go/internal/wire
+#28 126.9 github.com/quic-go/quic-go/logging
+#28 127.2 github.com/quic-go/quic-go/internal/congestion
+#28 127.3 github.com/quic-go/quic-go/internal/ackhandler
+#28 128.1 github.com/quic-go/quic-go/internal/flowcontrol
+#28 128.2 golang.org/x/crypto/chacha20
+#28 128.5 golang.org/x/crypto/internal/poly1305
+#28 128.7 golang.org/x/crypto/chacha20poly1305
+#28 128.9 golang.org/x/crypto/hkdf
+#28 128.9 github.com/quic-go/quic-go/internal/handshake
+#28 129.8 github.com/quic-go/quic-go/internal/utils/linkedlist
+#28 129.9 golang.org/x/net/bpf
+#28 130.2 golang.org/x/net/internal/socket
+#28 130.6 golang.org/x/net/ipv4
+#28 131.5 golang.org/x/net/ipv6
+#28 132.4 github.com/quic-go/quic-go
+#28 138.3 golang.org/x/text/transform
+#28 138.5 golang.org/x/text/unicode/bidi
+#28 139.0 golang.org/x/text/secure/bidirule
+#28 139.1 golang.org/x/text/unicode/norm
+#28 140.2 golang.org/x/net/idna
+#28 140.7 golang.org/x/net/http/httpguts
+#28 140.7 log/slog/internal/buffer
+#28 140.8 log/slog
+#28 142.0 github.com/quic-go/quic-go/http3
+#28 144.6 golang.org/x/net/internal/httpcommon
+#28 144.8 golang.org/x/net/http2
+#28 ...
+
+#27 [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test
+#27 155.6 ✓ 2330 modules transformed.
+#27 159.5 rendering chunks...
+#27 ...
+
+#28 [be-builder 6/6] RUN ./build.sh backend --no-lint --no-test
+#28 148.9 golang.org/x/net/http2/h2c
+#28 149.1 net/http/httputil
+#28 149.7 image
+#28 150.5 github.com/boombuler/barcode
+#28 150.6 github.com/boombuler/barcode/utils
+#28 150.9 github.com/boombuler/barcode/qr
+#28 151.4 github.com/golang-jwt/jwt/v5
+#28 152.2 github.com/mayswind/ezbookkeeping/pkg/errs
+#28 152.5 embed
+#28 152.7 text/tabwriter
+#28 153.2 github.com/urfave/cli/v3
+#28 ...
+
+#27 [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test
+#27 ERROR: process "/bin/sh -c ./build.sh frontend --no-lint --no-test" did not complete successfully: exit code: 1
+
+#28 [be-builder 6/6] RUN ./build.sh backend --no-lint --no-test
+#28 CANCELED
+------
+ > [fe-builder 6/6] RUN ./build.sh frontend --no-lint --no-test:
+108.9 16 |  @import '../node_modules/framework7/components/chip/chip-rtl.css';
+108.9 17 |  @import '../node_modules/framework7/components/form/form-rtl.css';
+108.9    |  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+108.9 18 |  @import '../node_modules/framework7/components/input/input-rtl.css';
+108.9 19 |  @import '../node_modules/framework7/components/checkbox/checkbox-rtl.css';
+112.8 WARNING: 29 repetitive deprecation warnings omitted.
+112.8 Run in verbose mode to see all warnings.
+112.8 
+155.6 ✓ 2330 modules transformed.
+159.5 rendering chunks...
+------
+Dockerfile:35
+--------------------
+  33 |     RUN docker/frontend-build-pre-setup.sh
+  34 |     RUN apk add git
+  35 | >>> RUN ./build.sh frontend --no-lint --no-test
+  36 |     
+  37 |     # Package docker image
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c ./build.sh frontend --no-lint --no-test" did not complete successfully: exit code: 1
