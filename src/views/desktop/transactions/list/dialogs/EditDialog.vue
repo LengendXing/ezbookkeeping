@@ -48,6 +48,12 @@
                             </v-list>
                         </v-menu>
                     </v-btn>
+                    <v-btn density="comfortable" color="default" variant="text" class="ms-2" :icon="true"
+                           :disabled="loading || submitting" v-if="mode === TransactionEditPageMode.Add && isTransactionFromVoiceEnabled()"
+                           @click="openVoiceTransaction">
+                        <v-icon :icon="mdiMicrophone" />
+                        <v-tooltip activator="parent">{{ tt('Voice Bookkeeping') }}</v-tooltip>
+                    </v-btn>
                 </div>
             </template>
             <v-card-text class="d-flex flex-column flex-md-row flex-grow-1 overflow-y-auto">
@@ -474,12 +480,15 @@
     <confirm-dialog ref="confirmDialog"/>
     <snack-bar ref="snackbar" />
     <input ref="pictureInput" type="file" style="display: none" :accept="SUPPORTED_IMAGE_EXTENSIONS" @change="uploadPicture($event)" />
+
+    <voice-transaction-dialog ref="voiceTransactionDialog" />
 </template>
 
 <script setup lang="ts">
 import MapView from '@/components/common/MapView.vue';
 import ConfirmDialog from '@/components/desktop/ConfirmDialog.vue';
 import SnackBar from '@/components/desktop/SnackBar.vue';
+import VoiceTransactionDialog from '@/views/desktop/transactions/list/dialogs/VoiceTransactionDialog.vue';
 
 import { ref, computed, useTemplateRef, watch, nextTick } from 'vue';
 
@@ -510,6 +519,7 @@ import { SUPPORTED_IMAGE_EXTENSIONS } from '@/consts/file.ts';
 import { TransactionTemplate } from '@/models/transaction_template.ts';
 import type { TransactionPictureInfoBasicResponse } from '@/models/transaction_picture_info.ts';
 import { Transaction } from '@/models/transaction.ts';
+import type { RecognizedReceiptImageResponse } from '@/models/large_language_model.ts';
 
 import {
     getTimezoneOffsetMinutes,
@@ -524,7 +534,8 @@ import {
 import { type SetTransactionOptions } from '@/lib/transaction.ts';
 import {
     isTransactionPicturesEnabled,
-    getMapProvider
+    getMapProvider,
+    isTransactionFromVoiceEnabled
 } from '@/lib/server_settings.ts';
 import {
     isSupportGetGeoLocationByClick
@@ -541,7 +552,8 @@ import {
     mdiMenuDown,
     mdiImagePlusOutline,
     mdiTrashCanOutline,
-    mdiFullscreen
+    mdiFullscreen,
+    mdiMicrophone
 } from '@mdi/js';
 
 export interface TransactionEditOptions extends SetTransactionOptions {
@@ -560,6 +572,7 @@ interface TransactionEditResponse {
 type MapViewType = InstanceType<typeof MapView>;
 type ConfirmDialogType = InstanceType<typeof ConfirmDialog>;
 type SnackBarType = InstanceType<typeof SnackBar>;
+type VoiceTransactionDialogType = InstanceType<typeof VoiceTransactionDialog>;
 
 const props = defineProps<{
     type: TransactionEditPageType;
@@ -631,6 +644,7 @@ const map = useTemplateRef<MapViewType>('map');
 const confirmDialog = useTemplateRef<ConfirmDialogType>('confirmDialog');
 const snackbar = useTemplateRef<SnackBarType>('snackbar');
 const pictureInput = useTemplateRef<HTMLInputElement>('pictureInput');
+const voiceTransactionDialog = useTemplateRef<VoiceTransactionDialogType>('voiceTransactionDialog');
 
 const showState = ref<boolean>(false);
 const activeTab = ref<string>('basicInfo');
@@ -1158,6 +1172,24 @@ watch(activeTab, (newValue) => {
         });
     }
 });
+
+function openVoiceTransaction(): void {
+    voiceTransactionDialog.value?.open().then((result: RecognizedReceiptImageResponse) => {
+        setTransactionModel(transaction.value, {
+            time: result.time,
+            type: result.type,
+            categoryId: result.categoryId,
+            accountId: result.sourceAccountId,
+            destinationAccountId: result.destinationAccountId,
+            amount: result.sourceAmount,
+            destinationAmount: result.destinationAmount,
+            tagIds: result.tagIds ? result.tagIds.join(',') : undefined,
+            comment: result.comment
+        }, true);
+
+        snackbar.value?.showMessage('Voice recognition result applied');
+    });
+}
 
 defineExpose({
     open

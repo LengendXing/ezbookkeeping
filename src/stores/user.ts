@@ -392,7 +392,7 @@ export const useUserStore = defineStore('user', () => {
                     }
                 }
 
-                const blob = new Blob([response.data], { type: response.headers['content-type'] });
+                const blob = new Blob([response.data], { type: (response.headers['content-type'] as string | undefined) });
                 resolve(blob);
             }).catch(error => {
                 logger.error('failed to retrieve user statistics data', error);
