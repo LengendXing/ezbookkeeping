@@ -70,3 +70,12 @@ func (l *LargeLanguageModelProviderContainer) GetJsonResponseByReceiptImageRecog
 
 	return l.receiptImageRecognitionCurrentProvider.GetJsonResponse(c, uid, currentConfig.ReceiptImageRecognitionLLMConfig, request)
 }
+
+// GetJsonResponseByVoiceTransactionParsingModel returns the json response from the current large language model provider by voice transaction parsing model
+func (l *LargeLanguageModelProviderContainer) GetJsonResponseByVoiceTransactionParsingModel(c core.Context, uid int64, currentConfig *settings.Config, request *data.LargeLanguageModelRequest) (*data.LargeLanguageModelTextualResponse, error) {
+	if currentConfig.ReceiptImageRecognitionLLMConfig == nil || Container.receiptImageRecognitionCurrentProvider == nil {
+		return nil, errs.ErrInvalidLLMProvider
+	}
+
+	return l.receiptImageRecognitionCurrentProvider.GetJsonResponse(c, uid, currentConfig.ReceiptImageRecognitionLLMConfig, request)
+}

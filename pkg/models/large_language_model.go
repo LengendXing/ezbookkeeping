@@ -25,3 +25,8 @@ type RecognizedReceiptImageResult struct {
 	DestinationAmount      string   `json:"destination_amount,omitempty" jsonschema_description:"Destination amount for transfer transactions"`
 	DestinationAccountName string   `json:"destination_account,omitempty" jsonschema_description:"Destination account name for transfer transactions"`
 }
+
+// VoiceTransactionParsingRequest represents the request for voice transaction parsing
+type VoiceTransactionParsingRequest struct {
+	Text string `json:"text"`
+}

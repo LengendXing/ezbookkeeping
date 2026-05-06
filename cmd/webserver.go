@@ -460,6 +460,10 @@ func startWebServer(c *core.CliContext) error {
 				if config.TransactionFromAIImageRecognition {
 					apiV1Route.POST("/llm/transactions/recognize_receipt_image.json", bindApi(api.LargeLanguageModels.RecognizeReceiptImageHandler))
 				}
+
+				if config.TransactionFromVoice {
+					apiV1Route.POST("/llm/transactions/parse_voice_text.json", bindApi(api.LargeLanguageModels.ParseVoiceTextHandler))
+				}
 			}
 
 			// Exchange Rates

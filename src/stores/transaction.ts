@@ -1260,6 +1260,39 @@ export const useTransactionsStore = defineStore('transactions', () => {
         services.cancelRequest(cancelableUuid);
     }
 
+    function parseVoiceText({ text, cancelableUuid }: { text: string, cancelableUuid?: string }): Promise<RecognizedReceiptImageResponse> {
+        return new Promise((resolve, reject) => {
+            services.parseVoiceText({ text, cancelableUuid }).then(response => {
+                const data = response.data;
+
+                if (!data || !data.success || !data.result) {
+                    reject({ message: 'Unable to parse voice text' });
+                    return;
+                }
+
+                resolve(data.result);
+            }).catch(error => {
+                if (error.canceled) {
+                    reject(error);
+                }
+
+                logger.error('failed to parse voice text', error);
+
+                if (error.response && error.response.data && error.response.data.errorMessage) {
+                    reject({ error: error.response.data });
+                } else if (!error.processed) {
+                    reject({ message: 'Unable to parse voice text' });
+                } else {
+                    reject(error);
+                }
+            });
+        });
+    }
+
+    function cancelParseVoiceText(cancelableUuid: string): void {
+        services.cancelRequest(cancelableUuid);
+    }
+
     function parseImportCustomFile({ fileType, fileEncoding, importFile }: { fileType: string, fileEncoding?: string, importFile: File }): Promise<string[][]> {
         return new Promise((resolve, reject) => {
             services.parseImportCustomFile({ fileType, fileEncoding, importFile }).then(response => {
@@ -1476,6 +1509,8 @@ export const useTransactionsStore = defineStore('transactions', () => {
         deleteTransaction,
         recognizeReceiptImage,
         cancelRecognizeReceiptImage,
+        parseVoiceText,
+        cancelParseVoiceText,
         parseImportCustomFile,
         parseImportTransaction,
         importTransactions,

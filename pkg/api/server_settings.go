@@ -60,6 +60,10 @@ func (a *ServerSettingsApi) ServerSettingsJavascriptHandler(c *core.WebContext) 
 		if config.TransactionFromAIImageRecognition {
 			a.appendBooleanSetting(builder, "llmt", config.TransactionFromAIImageRecognition)
 		}
+
+		if config.TransactionFromVoice {
+			a.appendBooleanSetting(builder, "llmv", config.TransactionFromVoice)
+		}
 	}
 
 	if config.LoginPageTips.Enabled {

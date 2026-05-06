@@ -196,6 +196,13 @@
                         <f7-icon f7="wand_stars"></f7-icon>
                     </template>
                 </f7-list-item>
+                <f7-list-item key="VoiceTransaction" :title="tt('Voice Bookkeeping')"
+                              @click="showVoiceTransactionSheet = true; showTransactionTemplatePopover = false"
+                              v-if="isTransactionFromVoiceEnabled()">
+                    <template #media>
+                        <f7-icon f7="mic"></f7-icon>
+                    </template>
+                </f7-list-item>
                 <f7-list-item :key="template.id" :title="template.name"
                               :link="'/transaction/add?templateId=' + template.id"
                               v-for="template in allTransactionTemplates">
@@ -208,6 +215,8 @@
 
         <a-i-image-recognition-sheet v-model:show="showAIReceiptImageRecognitionSheet"
                                      @recognition:change="onReceiptRecognitionChanged"/>
+        <voice-transaction-sheet v-model:show="showVoiceTransactionSheet"
+                                 @recognition:change="onReceiptRecognitionChanged"/>
     </f7-page>
 </template>
 
@@ -230,7 +239,7 @@ import { TransactionTemplate } from '@/models/transaction_template.ts';
 import type { RecognizedReceiptImageResponse } from '@/models/large_language_model.ts';
 
 import { isUserLogined, isUserUnlocked } from '@/lib/userstate.ts';
-import { isTransactionFromAIImageRecognitionEnabled } from '@/lib/server_settings.ts';
+import { isTransactionFromAIImageRecognitionEnabled, isTransactionFromVoiceEnabled } from '@/lib/server_settings.ts';
 
 const props = defineProps<{
     f7router: Router.Router;
@@ -255,6 +264,7 @@ const overviewStore = useOverviewStore();
 const loading = ref<boolean>(true);
 const showTransactionTemplatePopover = ref<boolean>(false);
 const showAIReceiptImageRecognitionSheet = ref<boolean>(false);
+const showVoiceTransactionSheet = ref<boolean>(false);
 
 const allTransactionTemplates = computed<TransactionTemplate[]>(() => {
     const allTemplates = transactionTemplatesStore.allVisibleTemplates;
@@ -262,7 +272,7 @@ const allTransactionTemplates = computed<TransactionTemplate[]>(() => {
 });
 
 function openTransactionTemplatePopover(): void {
-    if (isTransactionFromAIImageRecognitionEnabled() || (allTransactionTemplates.value && allTransactionTemplates.value.length)) {
+    if (isTransactionFromAIImageRecognitionEnabled() || isTransactionFromVoiceEnabled() || (allTransactionTemplates.value && allTransactionTemplates.value.length)) {
         showTransactionTemplatePopover.value = true;
     }
 }

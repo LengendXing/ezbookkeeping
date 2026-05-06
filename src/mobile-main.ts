@@ -81,6 +81,7 @@ import TransactionTagSelectionSheet from '@/components/mobile/TransactionTagSele
 import ScheduleFrequencySheet from '@/components/mobile/ScheduleFrequencySheet.vue';
 import AccountBalanceTrendsBarChart from '@/components/mobile/AccountBalanceTrendsBarChart.vue';
 import AIImageRecognitionSheet from '@/components/mobile/AIImageRecognitionSheet.vue';
+import VoiceTransactionSheet from '@/components/mobile/VoiceTransactionSheet.vue';
 
 import TextareaAutoSize from '@/directives/mobile/textareaAutoSize.ts';
 
@@ -176,6 +177,7 @@ app.component('TransactionTagSelectionSheet', TransactionTagSelectionSheet);
 app.component('ScheduleFrequencySheet', ScheduleFrequencySheet);
 app.component('AccountBalanceTrendsBarChart', AccountBalanceTrendsBarChart);
 app.component('AIImageRecognitionSheet', AIImageRecognitionSheet);
+app.component('VoiceTransactionSheet', VoiceTransactionSheet);
 
 app.directive('TextareaAutoSize', TextareaAutoSize);
 

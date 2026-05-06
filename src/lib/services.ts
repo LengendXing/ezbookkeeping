@@ -819,6 +819,14 @@ export default {
     getServerVersion: (): ApiResponsePromise<VersionInfo> => {
         return axios.get<ApiResponse<VersionInfo>>('v1/systems/version.json');
     },
+    parseVoiceText: ({ text, cancelableUuid }: { text: string, cancelableUuid?: string }): ApiResponsePromise<RecognizedReceiptImageResponse> => {
+        return axios.post<ApiResponse<RecognizedReceiptImageResponse>>('v1/llm/transactions/parse_voice_text.json', {
+            text: text
+        }, {
+            timeout: DEFAULT_LLM_API_TIMEOUT,
+            cancelableUuid: cancelableUuid
+        } as ApiRequestConfig);
+    },
     cancelRequest: (cancelableUuid: string) => {
         cancelableRequests[cancelableUuid] = true;
     },
