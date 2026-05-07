@@ -1,0 +1,12 @@
+services:
+  ezbookkeeping:
+    image: bendywork/ezbookkeeping:latest
+    container_name: ezbookkeeping
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/ezbookkeeping/data
+      - ./conf:/ezbookkeeping/conf
+      - ./log:/ezbookkeeping/log
+      - ./storage:/ezbookkeeping/storage
+    restart: unless-stopped
