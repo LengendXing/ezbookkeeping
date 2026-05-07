@@ -28,6 +28,8 @@
             <f7-list-button :class="{ 'disabled': !dataStatistics || !dataStatistics.totalTransactionCount || dataStatistics.totalTransactionCount === '0' }"
                             v-if="isDataExportingEnabled()"
                             @click="exportedData = null; showExportDataSheet = true">{{ tt('Export Data') }}</f7-list-button>
+            <f7-list-button v-if="isDataImportingEnabled()"
+                            @click="props.f7router.navigate('/transaction/import')">{{ tt('Import Transactions') }}</f7-list-button>
         </f7-list>
 
         <f7-list strong inset dividers class="margin-vertical" :class="{ 'disabled': loading }">
@@ -100,7 +102,7 @@ import { useDataManagementPageBase } from '@/views/base/users/DataManagementPage
 import { useRootStore } from '@/stores/index.ts';
 import { useUserStore } from '@/stores/user.ts';
 
-import { isDataExportingEnabled } from '@/lib/server_settings.ts';
+import { isDataExportingEnabled, isDataImportingEnabled } from '@/lib/server_settings.ts';
 
 const props = defineProps<{
     f7router: Router.Router;

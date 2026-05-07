@@ -17,6 +17,7 @@
             </f7-nav-title>
             <f7-nav-right :class="{ 'navbar-compact-icons': true, 'disabled': loading }">
                 <f7-link icon-f7="search" @click="toggleSearchbar"></f7-link>
+                <f7-link icon-f7="tray_arrow_down" v-if="isDataImportingEnabled()" @click="importTransactions"></f7-link>
                 <f7-link icon-f7="plus" :class="{ 'disabled': !canAddTransaction }" @click="add"></f7-link>
             </f7-nav-right>
 
@@ -636,6 +637,7 @@ import { TransactionType } from '@/core/transaction.ts';
 import type { TransactionCategory } from '@/models/transaction_category.ts';
 import { type Transaction, TransactionTagFilter } from '@/models/transaction.ts';
 
+import { isDataImportingEnabled } from '@/lib/server_settings.ts';
 import {
     isDefined,
     isNumber,
@@ -1351,6 +1353,10 @@ function changeAmountFilter(filterType: string): void {
     if (changed) {
         reload();
     }
+}
+
+function importTransactions(): void {
+    props.f7router.navigate('/transaction/import');
 }
 
 function add(): void {
